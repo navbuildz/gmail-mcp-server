@@ -165,6 +165,29 @@ function createMcpServer(): McpServer {
     }
   );
 
+  // ---- get_inbox_counts ----
+  server.tool(
+    "get_inbox_counts",
+    "Get the exact number of messages and unread messages in the inbox. Read-only.",
+    {
+      account: z
+        .string()
+        .describe("Email address of the account to count"),
+    },
+    async ({ account }) => {
+      const gmail = await getGmailServiceForAccount(account);
+      const counts = await gmail.getInboxCounts();
+      return {
+        content: [
+          {
+            type: "text" as const,
+            text: JSON.stringify({ account, ...counts }, null, 2),
+          },
+        ],
+      };
+    }
+  );
+
   // ---- get_email ----
   server.tool(
     "get_email",

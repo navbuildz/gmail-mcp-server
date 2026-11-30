@@ -123,6 +123,15 @@ export class GmailService {
   // get_email
   // -----------------------------------------------------------------------
 
+  /** Exact INBOX totals from the label itself (list_emails caps at 100 and has no count). */
+  async getInboxCounts(): Promise<{ total: number; unread: number }> {
+    const res = await this.gmail.users.labels.get({ userId: "me", id: "INBOX" });
+    return {
+      total: res.data.messagesTotal ?? 0,
+      unread: res.data.messagesUnread ?? 0,
+    };
+  }
+
   async getEmail(messageId: string): Promise<EmailDetail> {
     const res = await this.gmail.users.messages.get({
       userId: "me",

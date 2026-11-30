@@ -248,6 +248,7 @@ This Gmail MCP server turns any MCP-compatible AI client into a full-featured em
 | `list_accounts` | List all connected Gmail accounts |
 | `list_emails` | Search and list emails using Gmail query syntax. Supports `account="all"` |
 | `get_email` | Get full email content, headers, and parsed unsubscribe links |
+| `get_inbox_counts` | Exact inbox message and unread totals (read-only; `list_emails` caps at 100) |
 | `archive_email` | Archive an email by removing it from the inbox |
 | `apply_label` | Apply a label to an email. Creates the label if it doesn't exist |
 | `unsubscribe_email` | Auto-unsubscribe from mailing lists and newsletters |
