@@ -1,13 +1,52 @@
 {
-  "name": "gmail-mcp-server",
-  "version": "1.0.0",
-  "description": "MCP server for Gmail — read, write, archive, label, unsubscribe",
+  "name": "multi-account-gmail-mcp",
+  "version": "1.1.0",
+  "description": "Multi-account Gmail MCP server: connect multiple Gmail accounts to Claude, Cursor, Windsurf and any MCP client. Search all inboxes at once, archive, label, send, one-click unsubscribe.",
+  "mcpName": "io.github.navbuildz/multi-account-gmail-mcp",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "gmail",
+    "gmail-mcp",
+    "multi-account",
+    "multiple-accounts",
+    "model-context-protocol",
+    "claude",
+    "claude-desktop",
+    "cursor",
+    "windsurf",
+    "cline",
+    "email",
+    "email-mcp",
+    "unsubscribe",
+    "oauth2"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/navbuildz/multi-account-gmail-mcp.git"
+  },
+  "homepage": "https://github.com/navbuildz/multi-account-gmail-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/navbuildz/multi-account-gmail-mcp/issues"
+  },
+  "license": "MIT",
+  "author": "navbuildz",
   "type": "module",
   "main": "dist/index.js",
+  "bin": {
+    "multi-account-gmail-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    ".env.example"
+  ],
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
-    "dev": "tsx watch src/index.ts"
+    "dev": "tsx watch src/index.ts",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1",

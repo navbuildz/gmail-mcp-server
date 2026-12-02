@@ -2,9 +2,9 @@
 
 ### Gmail for AI Agents & Assistants
 
-An open-source [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server that gives AI agents and assistants full read and write access to Gmail. Connect multiple Gmail accounts, search emails, archive, label, and auto-unsubscribe. All through one server.
+A Gmail MCP server for multiple accounts: connect two, five or ten Gmail inboxes and search them all in one call. This open-source [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server gives Claude, Cursor, Windsurf and other AI agents full read and write access to Gmail: search, archive, label, draft, send, and unsubscribe from newsletters.
 
-![Gmail MCP Server Banner](banner.png)
+![Multi-account Gmail MCP server for Claude, Cursor and Windsurf](banner.png)
 
 Works with **Claude**, **OpenClaw**, **Cursor**, **Windsurf**, **Cline**, **Continue**, and any MCP-compatible client.
 
@@ -290,6 +290,34 @@ The `list_emails` and `batch_process` tools accept Gmail's full search syntax:
 | `after:2025/01/01 before:2025/02/01` | Emails in a date range |
 | `label:important is:unread` | Unread important emails |
 | `larger:5M` | Emails larger than 5MB |
+
+---
+
+## FAQ
+
+### Can I use multiple Gmail accounts with Claude?
+
+Yes. Connect each account once on the `/setup` page, then add the server to Claude as a custom connector. Every tool takes an `account` parameter, and `list_emails` and `batch_process` accept `"account": "all"` to search every inbox in one call.
+
+### How is this Gmail MCP server for multiple accounts different from the built-in Gmail connector?
+
+The built-in connector works with one account. This server holds as many as you connect, searches across all of them at once, unsubscribes from newsletters, and works with Cursor, Windsurf, Cline and any other MCP client, not just Claude.
+
+### Does it work with Claude Desktop?
+
+Yes, through Claude's custom connector. In Claude go to Settings, then Connectors, then Add custom connector, and paste your `/mcp/<MCP_SECRET>` URL. The server runs on your own host (Vercel, Railway, Docker or a VPS); a local mode that Claude Desktop launches directly is not built yet.
+
+### Does it work with Google Workspace accounts?
+
+It is built and tested with personal Gmail accounts. Workspace support is on the to-do list below.
+
+### Is it safe to give an MCP server access to Gmail?
+
+It asks only for `gmail.readonly` and `gmail.modify`, never full `mail.google.com` access, so nothing is permanently deleted. Refresh tokens are encrypted with AES-256-GCM, and you can revoke access any time from your [Google Account permissions](https://myaccount.google.com/permissions). See [Security](#security).
+
+### Can it unsubscribe from newsletters?
+
+Yes. See [Unsubscribe from Newsletters with AI](#unsubscribe-from-newsletters-with-ai). It only reports success when the sender accepted the request.
 
 ---
 

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.navbuildz/multi-account-gmail-mcp",
+  "description": "Multi-account Gmail MCP server: search, archive, label, send and unsubscribe across many Gmail accounts.",
+  "repository": { "url": "https://github.com/navbuildz/multi-account-gmail-mcp", "source": "github" },
+  "version": "1.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "multi-account-gmail-mcp",
+      "version": "1.1.0",
+      "transport": { "type": "streamable-http", "url": "{SERVER_URL}/mcp/{MCP_SECRET}" },
+      "environmentVariables": [
+        { "name": "GOOGLE_CLIENT_ID", "description": "OAuth client ID from Google Cloud Console", "isRequired": true },
+        { "name": "GOOGLE_CLIENT_SECRET", "description": "OAuth client secret", "isRequired": true, "isSecret": true },
+        { "name": "ENCRYPTION_KEY", "description": "Random string, 32+ characters, used to encrypt stored tokens", "isRequired": true, "isSecret": true },
+        { "name": "ADMIN_PASSWORD", "description": "Password for the /setup page", "isRequired": true, "isSecret": true },
+        { "name": "MCP_SECRET", "description": "Long random string; the MCP endpoint is /mcp/<MCP_SECRET>", "isRequired": true, "isSecret": true },
+        { "name": "SERVER_URL", "description": "Public URL of your deployment", "isRequired": true }
+      ]
+    }
+  ]
+}
