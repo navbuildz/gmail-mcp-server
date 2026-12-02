@@ -4,6 +4,8 @@
 
 A Gmail MCP server for multiple accounts: connect two, five or ten Gmail inboxes and search them all in one call. This open-source [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server gives Claude, Cursor, Windsurf and other AI agents full read and write access to Gmail: search, archive, label, draft, send, and unsubscribe from newsletters.
 
+**[Website and setup guide](https://multi-account-gmail-mcp.vercel.app)** · [Tools](#available-tools) · [FAQ](#faq) · [Security](#security) · [Report an issue](https://github.com/navbuildz/multi-account-gmail-mcp/issues)
+
 ![Multi-account Gmail MCP server for Claude, Cursor and Windsurf](banner.png)
 
 Works with **Claude**, **OpenClaw**, **Cursor**, **Windsurf**, **Cline**, **Continue**, and any MCP-compatible client.
@@ -69,6 +71,8 @@ This Gmail MCP server turns any MCP-compatible AI client into a full-featured em
 ---
 
 ## Setup Guide: Deploy in 5 Minutes
+
+Prefer a shorter walkthrough? The [website](https://multi-account-gmail-mcp.vercel.app/#setup) has the same four steps with copy-paste config for Claude, Cursor and Windsurf.
 
 ### Prerequisites
 
@@ -347,6 +351,8 @@ It asks only for `gmail.readonly` and `gmail.modify`, never full `mail.google.co
 
 Yes. See [Unsubscribe from Newsletters with AI](#unsubscribe-from-newsletters-with-ai). It only reports success when the sender accepted the request.
 
+More answers, with the same questions as structured data, are on the [website FAQ](https://multi-account-gmail-mcp.vercel.app/#faq).
+
 ---
 
 ## Contributing
@@ -380,4 +386,4 @@ PRs are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ---
 
-If this project is useful to you, give it a star. It helps others find it.
+If this project is useful to you, give it a star. It helps others find it. Website: [multi-account-gmail-mcp.vercel.app](https://multi-account-gmail-mcp.vercel.app).
