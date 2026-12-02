@@ -145,6 +145,34 @@ docker run -p 3000:3000 \
   gmail-mcp-server
 ```
 
+#### Keep your accounts across Docker restarts
+
+The container stores connected accounts (encrypted) in `/app/data`. Mount that folder on a volume, or every new container starts with no accounts:
+
+```bash
+docker run -p 3000:3000 -v gmail-mcp-data:/app/data \
+  -e GOOGLE_CLIENT_ID=... -e GOOGLE_CLIENT_SECRET=... \
+  -e ENCRYPTION_KEY=... -e ADMIN_PASSWORD=... \
+  -e MCP_SECRET=... -e SERVER_URL=https://your-domain.com \
+  gmail-mcp-server
+```
+
+With Docker Compose:
+
+```yaml
+services:
+  gmail-mcp:
+    image: gmail-mcp-server
+    ports: ["3000:3000"]
+    env_file: .env
+    volumes:
+      - gmail-mcp-data:/app/data
+volumes:
+  gmail-mcp-data:
+```
+
+Docker Swarm, Kubernetes or any setup where the container can move between nodes: a local volume stays on one node. Either use shared storage for `/app/data` (NFS, a cloud volume), or skip the disk and set `KV_REST_API_URL` and `KV_REST_API_TOKEN` from a free [Upstash Redis](https://upstash.com) database. The server then keeps accounts in Redis and works the same wherever it runs. Keep `ENCRYPTION_KEY` the same across restarts, or stored tokens cannot be decrypted.
+
 ### Step 3: Connect Gmail Accounts
 
 1. Visit `https://your-server-url/setup`
